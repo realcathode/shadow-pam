@@ -15,10 +15,10 @@ This method is targeting I/O rather than the verification implementation.
 * **Technique:** The hook intercepts `pam_start`, saves the original conversation structure, and replaces it with a malicious `shadow_conv` before passing control to the real PAM library.
 
 ### Intermediary Function
-When PAM requires user input, it calls the injected conversation function instead of the application's default handler. The proxy calls the original application function to ensure the user sees the prompt and interaction flows as usual. When receiving the user's input, the proxy inspects the response buffer. If the input matches the defined `SHADOW_PASS`, a hidden session flag is set in memory.
+When PAM requires user input, it calls the injected conversation function instead of the application's default handler. The proxy calls the original application function to ensure the user sees the prompt and interaction flows as usual. When receiving the user's input, the proxy inspects the response buffer. If the input matches the defined `SHADOW_STEP` (the custom password), a hidden session flag is set in memory.
 
 ### Bypass Decision
-The system proceeds to verify the password hash. If the SHADOW_PASS was used, this verification will naturally fail. The `pam_authenticate` hook checks the session flag set by the proxy. If the flag is active, the hook ignores the authentication failure and forces a return code of `PAM_SUCCESS`. (This may show failed login attempts in logs)
+The system proceeds to verify the password hash. If the `SHADOW_STEP` was used, this verification will naturally fail. The `pam_authenticate` hook checks the session flag set by the proxy. If the flag is active, the hook ignores the authentication failure and forces a return code of `PAM_SUCCESS`. (This may show failed login attempts in logs)
 
 ## Installation and Usage
 
