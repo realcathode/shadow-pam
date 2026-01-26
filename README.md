@@ -6,7 +6,7 @@ This project implements a userland persistence module (post-exploitation) for a 
 
 The PoC operates by hooking into the dynamic linking process of the target application, such as `sudo`.
 
-By intercepting the `pam_start` and `pam_authenticate` symbols via `LD_PRELOAD`, this tool inserts an intermediary function into the user interaction.
+By intercepting the `pam_start` and `pam_authenticate` symbols via `ld.so.preload`, this tool inserts an intermediary function into the user interaction.
 
 ### Conversation Hijack
 
